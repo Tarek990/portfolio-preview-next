@@ -26,10 +26,10 @@ jobs:
         run: |
           mkdir -p public
           cp style.css site-ui.css nav-compact.css main.js site-i18n.js motion-extra.js ar-name.js motion-rail.js motion-pass.js about-blocks.js about-i18n.js rtl-glyph.js public/
-      - name: Patch mobile unpin and nav
+      - name: Patch mobile unpin and nav morph
         run: |
-          printf '%s\n' '#work.work--stage{min-height:0!important}' '.pin-stage{position:static!important;top:auto!important}' '.pin-spacer{height:auto!important;display:none!important}' 'header.nav.is-hidden{transform:none!important;opacity:1!important;visibility:visible!important;top:0!important}' >> public/nav-compact.css
-          tail -4 public/nav-compact.css
+          printf '%s\n' '#work.work--stage{min-height:0!important}' '.pin-stage{position:static!important;top:auto!important}' '.pin-spacer{height:auto!important;display:none!important}' 'header.nav.is-hidden{transform:none!important;opacity:1!important;visibility:visible!important;top:0!important}' '@media (max-width:760px){.nav .nav__inner{max-width:none!important;width:calc(100% - 24px)!important;margin:0 12px!important;height:var(--nav-h)!important;border-radius:18px!important;padding:0 14px!important;transition:height 400ms cubic-bezier(.65,0,.35,1),margin 400ms cubic-bezier(.65,0,.35,1),border-radius 400ms cubic-bezier(.65,0,.35,1),background-color 400ms ease,box-shadow 400ms ease!important}.nav.is-scrolled .nav__inner{height:58px!important;margin:8px 12px!important;border-radius:999px!important;background:rgba(41,34,25,.82)!important;backdrop-filter:blur(14px) saturate(140%)!important}.nav.is-shrunk .nav__inner{max-width:none!important}.nav.is-shrunk .nav__links,.nav.is-shrunk .nav__inner>.btn,.nav.is-shrunk .nav__burger{opacity:1!important;transform:none!important;pointer-events:auto!important}}' >> public/nav-compact.css
+          tail -5 public/nav-compact.css
       - name: Install and build
         run: |
           npm install --no-audit --no-fund
