@@ -41,7 +41,7 @@ jobs:
       - name: Bump nav css version
         run: |
           for f in out/index.html out/about.html out/about/index.html; do
-            if [ -f "$f" ]; then sed -i 's/nav-compact\.css?v=3/nav-compact.css?v=4/g' "$f"; fi
+            if [ -f "$f" ]; then sed -i 's/nav-compact\.css?v=[0-9]*/nav-compact.css?v=5/g' "$f"; fi
           done
           grep -o 'nav-compact.css?v=[0-9]*' out/index.html | head -2
       - name: Commit source back
