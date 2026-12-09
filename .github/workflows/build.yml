@@ -26,10 +26,6 @@ jobs:
         run: |
           mkdir -p public
           cp style.css site-ui.css nav-compact.css main.js site-i18n.js motion-extra.js ar-name.js motion-rail.js motion-pass.js about-blocks.js about-i18n.js rtl-glyph.js public/
-      - name: Patch nav shadow
-        run: |
-          printf '%s\n' '.nav__inner{box-shadow:0 10px 30px -20px rgba(0,0,0,.55);}' 'header.nav.is-scrolled .nav__inner,header.nav.is-compact .nav__inner{box-shadow:0 18px 44px -22px rgba(0,0,0,.8),0 1px 0 rgba(246,241,231,.05) inset;}' 'html[data-theme="light"] header.nav.is-scrolled .nav__inner,html[data-theme="light"] header.nav.is-compact .nav__inner{box-shadow:0 18px 44px -22px rgba(60,40,20,.35),0 1px 0 rgba(255,255,255,.6) inset;}' >> public/nav-compact.css
-          tail -3 public/nav-compact.css
       - name: Install and build
         run: |
           npm install --no-audit --no-fund
