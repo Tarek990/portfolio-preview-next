@@ -1,0 +1,109 @@
+name: Build Next export to gh-pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Write Next source
+        run: |
+          mkdir -p app/about
+          cat > package.json <<'EOF'
+          {"name":"portfolio-next","private":true,"scripts":{"build":"next build"},"dependencies":{"next":"14.2.5","react":"18.3.1","react-dom":"18.3.1"}}
+          EOF
+          cat > next.config.mjs <<'EOF'
+          /** @type {import('next').NextConfig} */
+          const nextConfig = {
+            output: 'export',
+            basePath: '/portfolio-preview-next',
+            assetPrefix: '/portfolio-preview-next/',
+            images: { unoptimized: true },
+            trailingSlash: true
+          };
+          export default nextConfig;
+          EOF
+          cat > app/layout.jsx <<'EOF'
+          export const metadata = { title: 'Tarek Eltohamy - Front-End Developer' };
+          const B = '/portfolio-preview-next';
+          export default function RootLayout({ children }) {
+            return (
+              <html lang="en">
+                <head>
+                  <meta name="viewport" content="width=device-width, initial-scale=1" />
+                  <link rel="stylesheet" href={B + '/style.css?v=84'} />
+                  <link rel="stylesheet" href={B + '/site-ui.css?v=32'} />
+                  <link rel="stylesheet" href={B + '/nav-compact.css?v=2'} />
+                </head>
+                <body>{children}</body>
+              </html>
+            );
+          }
+          EOF
+          cat > app/page.jsx <<'EOF'
+          import fs from 'fs';
+          import path from 'path';
+          import Script from 'next/script';
+          const B = '/portfolio-preview-next';
+          export default function Home() {
+            const html = fs.readFileSync(path.join(process.cwd(), 'home-body.html'), 'utf8');
+            return (<>
+              <div dangerouslySetInnerHTML={{ __html: html }} />
+              <Script src={B + '/main.js?v=85'} strategy="afterInteractive" />
+              <Script src={B + '/site-i18n.js?v=6'} strategy="afterInteractive" />
+              <Script src={B + '/motion-extra.js?v=9'} strategy="afterInteractive" />
+              <Script src={B + '/ar-name.js?v=3'} strategy="afterInteractive" />
+              <Script src={B + '/motion-rail.js?v=29'} strategy="afterInteractive" />
+              <Script src={B + '/motion-pass.js?v=1'} strategy="afterInteractive" />
+            </>);
+          }
+          EOF
+          cat > app/about/page.jsx <<'EOF'
+          import fs from 'fs';
+          import path from 'path';
+          import Script from 'next/script';
+          const B = '/portfolio-preview-next';
+          export default function About() {
+            const html = fs.readFileSync(path.join(process.cwd(), 'about-body.html'), 'utf8');
+            return (<>
+              <div dangerouslySetInnerHTML={{ __html: html }} />
+              <Script src={B + '/about-blocks.js?v=2'} strategy="afterInteractive" />
+              <Script src={B + '/about-i18n.js?v=5'} strategy="afterInteractive" />
+              <Script src={B + '/main.js?v=85'} strategy="afterInteractive" />
+              <Script src={B + '/site-i18n.js?v=6'} strategy="afterInteractive" />
+              <Script src={B + '/motion-extra.js?v=9'} strategy="afterInteractive" />
+              <Script src={B + '/ar-name.js?v=3'} strategy="afterInteractive" />
+              <Script src={B + '/rtl-glyph.js?v=6'} strategy="afterInteractive" />
+            </>);
+          }
+          EOF
+          git rm -f test.txt || true
+      - name: Install and build
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          ls -la out | head
+      - name: Commit source back
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Next.js source: app router, static export config" || echo "nothing to commit"
+          git push || true
+      - name: Publish to gh-pages
+        run: |
+          touch out/.nojekyll
+          cd out
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "deploy"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:gh-pages
