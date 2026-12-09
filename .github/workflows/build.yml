@@ -31,6 +31,9 @@ jobs:
           npm install --no-audit --no-fund
           npm run build
           ls -la out | head
+      - name: Patch about page
+        run: |
+          python3 -c 'import re,os;b="<base href=" + chr(34) + "/portfolio-preview-next/" + chr(34) + ">";t=open("about.html").read();t=re.sub(r"<head[^>]*>",lambda m:m.group(0)+b,t,count=1);open("out/about.html","w").write(t);os.makedirs("out/about",exist_ok=True);open("out/about/index.html","w").write(t)'
       - name: Commit source back
         run: |
           git config user.name "github-actions[bot]"
