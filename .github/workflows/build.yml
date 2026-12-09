@@ -26,6 +26,10 @@ jobs:
         run: |
           mkdir -p public
           cp style.css site-ui.css nav-compact.css main.js site-i18n.js motion-extra.js ar-name.js motion-rail.js motion-pass.js about-blocks.js about-i18n.js rtl-glyph.js public/
+      - name: Patch mobile unpin and nav
+        run: |
+          printf '%s\n' '#work.work--stage{min-height:0!important}' '.pin-stage{position:static!important;top:auto!important}' '.pin-spacer{height:auto!important;display:none!important}' 'header.nav.is-hidden{transform:none!important;opacity:1!important;visibility:visible!important;top:0!important}' >> public/nav-compact.css
+          tail -4 public/nav-compact.css
       - name: Install and build
         run: |
           npm install --no-audit --no-fund
