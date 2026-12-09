@@ -28,12 +28,39 @@ jobs:
           cp style.css site-ui.css nav-compact.css main.js site-i18n.js motion-extra.js ar-name.js motion-rail.js motion-pass.js about-blocks.js about-i18n.js rtl-glyph.js public/
       - name: Patch mobile unpin and nav morph
         run: |
-          printf '%s\n' 'header.nav .nav__inner{top:0!important}' '#work.work--stage{min-height:0!important}' '.pin-stage{position:static!important;top:auto!important}' '.pin-spacer{height:auto!important;display:none!important}' 'header.nav{transform:none!important;opacity:1!important;visibility:visible!important;overflow:visible!important}' '@media (max-width:760px){.nav .nav__inner{max-width:none!important;width:calc(100% - 24px)!important;margin:0 12px!important;height:var(--nav-h)!important;border-radius:18px!important;padding:0 14px!important;transition:height 400ms cubic-bezier(.65,0,.35,1),border-radius 400ms cubic-bezier(.65,0,.35,1),background-color 400ms ease,box-shadow 400ms ease!important}.nav.is-scrolled .nav__inner,.nav.is-compact .nav__inner,.nav.is-shrunk .nav__inner{position:fixed!important;top:8px!important;left:12px!important;right:12px!important;width:auto!important;max-width:none!important;margin:0!important;height:58px!important;border-radius:999px!important;background:rgba(18,13,9,.96)!important;backdrop-filter:blur(18px) saturate(140%)!important;z-index:60!important;transform:none!important;box-shadow:0 18px 44px -22px rgba(0,0,0,.85)!important}.nav .nav__inner>.btn,.nav .nav__burger{opacity:1!important;pointer-events:auto!important;visibility:visible!important}}' '@media (min-width:761px){.nav.is-scrolled .nav__inner,.nav.is-compact .nav__inner,.nav.is-shrunk .nav__inner{position:fixed!important;top:12px!important;left:50%!important;right:auto!important;width:900px!important;max-width:calc(100% - 64px)!important;margin:0!important;height:58px!important;border-radius:999px!important;padding:0 18px!important;background:rgba(18,13,9,.96)!important;backdrop-filter:blur(18px) saturate(140%)!important;z-index:60!important;transform:translateX(-50%)!important;box-shadow:0 18px 44px -22px rgba(0,0,0,.85)!important;transition:width 400ms cubic-bezier(.65,0,.35,1),height 400ms cubic-bezier(.65,0,.35,1),border-radius 400ms cubic-bezier(.65,0,.35,1),background-color 400ms ease,box-shadow 400ms ease!important}.nav.is-scrolled .nav__links,.nav.is-compact .nav__links,.nav.is-shrunk .nav__links,.nav.is-scrolled .nav__tool,.nav.is-compact .nav__tool,.nav.is-shrunk .nav__tool{opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important;filter:none!important}.nav.is-scrolled .nav__inner>.btn,.nav.is-compact .nav__inner>.btn,.nav.is-shrunk .nav__inner>.btn{display:none!important}.nav.is-scrolled .nav__links,.nav.is-compact .nav__links,.nav.is-shrunk .nav__links{gap:18px!important}}' 'html[data-theme=light] .nav.is-scrolled .nav__inner,html[data-theme=light] .nav.is-compact .nav__inner,html[data-theme=light] .nav.is-shrunk .nav__inner{background:rgba(250,244,234,.97)!important}' >> public/nav-compact.css
+          printf '%s\n' 'header.nav .nav__inner{top:0!important}' '#work.work--stage{min-height:0!important}' '.pin-stage{position:static!important;top:auto!important}' '.pin-spacer{height:auto!important;display:none!important}' 'header.nav{transform:none!important;opacity:1!important;visibility:visible!important;overflow:visible!important}' '@media (max-width:760px){.nav .nav__inner{max-width:none!important;width:calc(100% - 24px)!important;margin:0 12px!important;height:var(--nav-h)!important;border-radius:18px!important;padding:0 14px!important;transition:height 400ms cubic-bezier(.65,0,.35,1),border-radius 400ms cubic-bezier(.65,0,.35,1),background-color 400ms ease,box-shadow 400ms ease!important}.nav.is-scrolled .nav__inner,.nav.is-compact .nav__inner,.nav.is-shrunk .nav__inner{position:fixed!important;top:8px!important;left:12px!important;right:12px!important;width:auto!important;max-width:none!important;margin:0!important;height:58px!important;border-radius:999px!important;background:rgba(18,13,9,.96)!important;backdrop-filter:blur(18px) saturate(140%)!important;z-index:60!important;transform:none!important;box-shadow:0 18px 44px -22px rgba(0,0,0,.85)!important}.nav .nav__inner>.btn,.nav .nav__burger{opacity:1!important;pointer-events:auto!important;visibility:visible!important}}' '@media (min-width:761px){.nav.is-scrolled .nav__inner,.nav.is-compact .nav__inner,.nav.is-shrunk .nav__inner{position:fixed!important;top:12px!important;left:50%!important;right:auto!important;width:900px!important;max-width:calc(100% - 64px)!important;margin:0!important;height:58px!important;border-radius:999px!important;padding:0 18px!important;background:rgba(18,13,9,.96)!important;backdrop-filter:blur(18px) saturate(140%)!important;z-index:60!important;transform:translateX(-50%)!important;box-shadow:0 18px 44px -22px rgba(0,0,0,.85)!important;transition:width 400ms cubic-bezier(.65,0,.35,1),height 400ms cubic-bezier(.65,0,.35,1),border-radius 400ms cubic-bezier(.65,0,.35,1),background-color 400ms ease,box-shadow 400ms ease!important}.nav.is-scrolled .nav__links,.nav.is-compact .nav__links,.nav.is-shrunk .nav__links,.nav.is-scrolled .nav__tool,.nav.is-compact .nav__tool,.nav.is-shrunk .nav__tool{opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important;filter:none!important}.nav.is-scrolled .nav__inner>.btn,.nav.is-compact .nav__inner>.btn,.nav.is-shrunk .nav__inner>.btn{display:none!important}.nav.is-scrolled .nav__links,.nav.is-compact .nav__links,.nav.is-shrunk .nav__links{gap:18px!important}}' 'html[data-theme=light] .nav.is-scrolled .nav__inner,html[data-theme=light] .nav.is-compact .nav__inner,html[data-theme=light] .nav.is-shrunk .nav__inner{background:rgba(250,244,234,.97)!important}' > public/nav-compact.css
           tail -3 public/nav-compact.css
       - name: Install and build
         run: |
           npm install --no-audit --no-fund
           npm run build
+          ls -la out | head
+      - name: Patch about page
+        run: |
+          python3 -c 'import re,os;b="<base href=" + chr(34) + "/portfolio-preview-next/" + chr(34) + ">";t=open("about.html").read();t=re.sub(r"<head[^>]*>",lambda m:m.group(0)+b,t,count=1);open("out/about.html","w").write(t);os.makedirs("out/about",exist_ok=True);open("out/about/index.html","w").write(t)'
+      - name: Bump nav css version
+        run: |
+          for f in out/index.html out/about.html out/about/index.html; do
+            if [ -f "$f" ]; then sed -i 's/nav-compact\.css?v=[0-9]*/nav-compact.css?v=12/g' "$f"; fi
+          done
+          grep -o 'nav-compact.css?v=[0-9]*' out/index.html | head -2
+      - name: Commit source back
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Next.js source: app router, static export config" || echo "nothing to commit"
+          git push || true
+      - name: Publish to gh-pages
+        run: |
+          touch out/.nojekyll
+          cd out
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "deploy"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:gh-pages
           ls -la out | head
       - name: Patch about page
         run: |
