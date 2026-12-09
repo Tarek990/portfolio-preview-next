@@ -16,75 +16,12 @@ jobs:
       - name: Write Next source
         run: |
           mkdir -p app/about
-          cat > package.json <<'EOF'
-          {"name":"portfolio-next","private":true,"scripts":{"build":"next build"},"dependencies":{"next":"14.2.5","react":"18.3.1","react-dom":"18.3.1"}}
-          EOF
-          cat > next.config.mjs <<'EOF'
-          /** @type {import('next').NextConfig} */
-          const nextConfig = {
-            output: 'export',
-            basePath: '/portfolio-preview-next',
-            assetPrefix: '/portfolio-preview-next/',
-            images: { unoptimized: true },
-            trailingSlash: true
-          };
-          export default nextConfig;
-          EOF
-          cat > app/layout.jsx <<'EOF'
-          export const metadata = { title: 'Tarek Eltohamy - Front-End Developer' };
-          const B = '/portfolio-preview-next';
-          export default function RootLayout({ children }) {
-            return (
-              <html lang="en">
-                <head>
-                  <meta name="viewport" content="width=device-width, initial-scale=1" />
-                  <link rel="stylesheet" href={B + '/style.css?v=84'} />
-                  <link rel="stylesheet" href={B + '/site-ui.css?v=32'} />
-                  <link rel="stylesheet" href={B + '/nav-compact.css?v=2'} />
-                </head>
-                <body>{children}</body>
-              </html>
-            );
-          }
-          EOF
-          cat > app/page.jsx <<'EOF'
-          import fs from 'fs';
-          import path from 'path';
-          import Script from 'next/script';
-          const B = '/portfolio-preview-next';
-          export default function Home() {
-            const html = fs.readFileSync(path.join(process.cwd(), 'home-body.html'), 'utf8');
-            return (<>
-              <div dangerouslySetInnerHTML={{ __html: html }} />
-              <Script src={B + '/main.js?v=85'} strategy="afterInteractive" />
-              <Script src={B + '/site-i18n.js?v=6'} strategy="afterInteractive" />
-              <Script src={B + '/motion-extra.js?v=9'} strategy="afterInteractive" />
-              <Script src={B + '/ar-name.js?v=3'} strategy="afterInteractive" />
-              <Script src={B + '/motion-rail.js?v=29'} strategy="afterInteractive" />
-              <Script src={B + '/motion-pass.js?v=1'} strategy="afterInteractive" />
-            </>);
-          }
-          EOF
-          cat > app/about/page.jsx <<'EOF'
-          import fs from 'fs';
-          import path from 'path';
-          import Script from 'next/script';
-          const B = '/portfolio-preview-next';
-          export default function About() {
-            const html = fs.readFileSync(path.join(process.cwd(), 'about-body.html'), 'utf8');
-            return (<>
-              <div dangerouslySetInnerHTML={{ __html: html }} />
-              <Script src={B + '/about-blocks.js?v=2'} strategy="afterInteractive" />
-              <Script src={B + '/about-i18n.js?v=5'} strategy="afterInteractive" />
-              <Script src={B + '/main.js?v=85'} strategy="afterInteractive" />
-              <Script src={B + '/site-i18n.js?v=6'} strategy="afterInteractive" />
-              <Script src={B + '/motion-extra.js?v=9'} strategy="afterInteractive" />
-              <Script src={B + '/ar-name.js?v=3'} strategy="afterInteractive" />
-              <Script src={B + '/rtl-glyph.js?v=6'} strategy="afterInteractive" />
-            </>);
-          }
-          EOF
-          git rm -f test.txt || true
+          echo 'eyJuYW1lIjoicG9ydGZvbGlvLW5leHQiLCJwcml2YXRlIjp0cnVlLCJzY3JpcHRzIjp7ImJ1aWxkIjoibmV4dCBidWlsZCJ9LCJkZXBlbmRlbmNpZXMiOnsibmV4dCI6IjE0LjIuNSIsInJlYWN0IjoiMTguMy4xIiwicmVhY3QtZG9tIjoiMTguMy4xIn19Cg==' | base64 -d > package.json
+          echo 'LyoqIEB0eXBlIHtpbXBvcnQoJ25leHQnKS5OZXh0Q29uZmlnfSAqLwpjb25zdCBuZXh0Q29uZmlnID0gewogIG91dHB1dDogJ2V4cG9ydCcsCiAgYmFzZVBhdGg6ICcvcG9ydGZvbGlvLXByZXZpZXctbmV4dCcsCiAgYXNzZXRQcmVmaXg6ICcvcG9ydGZvbGlvLXByZXZpZXctbmV4dC8nLAogIGltYWdlczogeyB1bm9wdGltaXplZDogdHJ1ZSB9LAogIHRyYWlsaW5nU2xhc2g6IHRydWUKfTsKZXhwb3J0IGRlZmF1bHQgbmV4dENvbmZpZzsK' | base64 -d > next.config.mjs
+          echo 'ZXhwb3J0IGNvbnN0IG1ldGFkYXRhID0geyB0aXRsZTogJ1RhcmVrIEVsdG9oYW15IC0gRnJvbnQtRW5kIERldmVsb3BlcicgfTsKY29uc3QgQiA9ICcvcG9ydGZvbGlvLXByZXZpZXctbmV4dCc7CmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIFJvb3RMYXlvdXQoeyBjaGlsZHJlbiB9KSB7CiAgcmV0dXJuICgKICAgIDxodG1sIGxhbmc9ImVuIj4KICAgICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xIiAvPgogICAgICAgIDxsaW5rIHJlbD0ic3R5bGVzaGVldCIgaHJlZj17QiArICcvc3R5bGUuY3NzP3Y9ODQnfSAvPgogICAgICAgIDxsaW5rIHJlbD0ic3R5bGVzaGVldCIgaHJlZj17QiArICcvc2l0ZS11aS5jc3M/dj0zMid9IC8+CiAgICAgICAgPGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBocmVmPXtCICsgJy9uYXYtY29tcGFjdC5jc3M/dj0yJ30gLz4KICAgICAgPC9oZWFkPgogICAgICA8Ym9keT57Y2hpbGRyZW59PC9ib2R5PgogICAgPC9odG1sPgogICk7Cn0K' | base64 -d > app/layout.jsx
+          echo 'aW1wb3J0IGZzIGZyb20gJ2ZzJzsKaW1wb3J0IHBhdGggZnJvbSAncGF0aCc7CmltcG9ydCBTY3JpcHQgZnJvbSAnbmV4dC9zY3JpcHQnOwpjb25zdCBCID0gJy9wb3J0Zm9saW8tcHJldmlldy1uZXh0JzsKZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gSG9tZSgpIHsKICBjb25zdCBodG1sID0gZnMucmVhZEZpbGVTeW5jKHBhdGguam9pbihwcm9jZXNzLmN3ZCgpLCAnaG9tZS1ib2R5Lmh0bWwnKSwgJ3V0ZjgnKTsKICByZXR1cm4gKAogICAgPD4KICAgICAgPGRpdiBkYW5nZXJvdXNseVNldElubmVySFRNTD17eyBfX2h0bWw6IGh0bWwgfX0gLz4KICAgICAgPFNjcmlwdCBzcmM9e0IgKyAnL21haW4uanM/dj04NSd9IHN0cmF0ZWd5PSJhZnRlckludGVyYWN0aXZlIiAvPgogICAgICA8U2NyaXB0IHNyYz17QiArICcvc2l0ZS1pMThuLmpzP3Y9Nid9IHN0cmF0ZWd5PSJhZnRlckludGVyYWN0aXZlIiAvPgogICAgICA8U2NyaXB0IHNyYz17QiArICcvbW90aW9uLWV4dHJhLmpzP3Y9OSd9IHN0cmF0ZWd5PSJhZnRlckludGVyYWN0aXZlIiAvPgogICAgICA8U2NyaXB0IHNyYz17QiArICcvYXItbmFtZS5qcz92PTMnfSBzdHJhdGVneT0iYWZ0ZXJJbnRlcmFjdGl2ZSIgLz4KICAgICAgPFNjcmlwdCBzcmM9e0IgKyAnL21vdGlvbi1yYWlsLmpzP3Y9MjknfSBzdHJhdGVneT0iYWZ0ZXJJbnRlcmFjdGl2ZSIgLz4KICAgICAgPFNjcmlwdCBzcmM9e0IgKyAnL21vdGlvbi1wYXNzLmpzP3Y9MSd9IHN0cmF0ZWd5PSJhZnRlckludGVyYWN0aXZlIiAvPgogICAgPC8+CiAgKTsKfQo=' | base64 -d > app/page.jsx
+          echo 'aW1wb3J0IGZzIGZyb20gJ2ZzJzsKaW1wb3J0IHBhdGggZnJvbSAncGF0aCc7CmltcG9ydCBTY3JpcHQgZnJvbSAnbmV4dC9zY3JpcHQnOwpjb25zdCBCID0gJy9wb3J0Zm9saW8tcHJldmlldy1uZXh0JzsKZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gQWJvdXQoKSB7CiAgY29uc3QgaHRtbCA9IGZzLnJlYWRGaWxlU3luYyhwYXRoLmpvaW4ocHJvY2Vzcy5jd2QoKSwgJ2Fib3V0LWJvZHkuaHRtbCcpLCAndXRmOCcpOwogIHJldHVybiAoCiAgICA8PgogICAgICA8ZGl2IGRhbmdlcm91c2x5U2V0SW5uZXJIVE1MPXt7IF9faHRtbDogaHRtbCB9fSAvPgogICAgICA8U2NyaXB0IHNyYz17QiArICcvYWJvdXQtYmxvY2tzLmpzP3Y9Mid9IHN0cmF0ZWd5PSJhZnRlckludGVyYWN0aXZlIiAvPgogICAgICA8U2NyaXB0IHNyYz17QiArICcvYWJvdXQtaTE4bi5qcz92PTUnfSBzdHJhdGVneT0iYWZ0ZXJJbnRlcmFjdGl2ZSIgLz4KICAgICAgPFNjcmlwdCBzcmM9e0IgKyAnL21haW4uanM/dj04NSd9IHN0cmF0ZWd5PSJhZnRlckludGVyYWN0aXZlIiAvPgogICAgICA8U2NyaXB0IHNyYz17QiArICcvc2l0ZS1pMThuLmpzP3Y9Nid9IHN0cmF0ZWd5PSJhZnRlckludGVyYWN0aXZlIiAvPgogICAgICA8U2NyaXB0IHNyYz17QiArICcvbW90aW9uLWV4dHJhLmpzP3Y9OSd9IHN0cmF0ZWd5PSJhZnRlckludGVyYWN0aXZlIiAvPgogICAgICA8U2NyaXB0IHNyYz17QiArICcvYXItbmFtZS5qcz92PTMnfSBzdHJhdGVneT0iYWZ0ZXJJbnRlcmFjdGl2ZSIgLz4KICAgICAgPFNjcmlwdCBzcmM9e0IgKyAnL3J0bC1nbHlwaC5qcz92PTYnfSBzdHJhdGVneT0iYWZ0ZXJJbnRlcmFjdGl2ZSIgLz4KICAgIDwvPgogICk7Cn0K' | base64 -d > app/about/page.jsx
+          rm -f test.txt
       - name: Install and build
         run: |
           npm install --no-audit --no-fund
