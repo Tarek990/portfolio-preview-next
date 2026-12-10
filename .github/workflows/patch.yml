@@ -15,10 +15,11 @@ jobs:
           ref: gh-pages
       - name: Patch tokens and assets
         run: |
+          if [ $(wc -l < style.css) -lt 1000 ]; then git show e5f7a6ea88^:style.css > style.css; fi
           python3 - <<'PY'
           import re
           t=open('index.html').read()
-          for a,b in [('style.css?v=84','style.css?v=86'),('mui.css?v=45','mui.css?v=48'),('mui.js?v=20','mui.js?v=23'),('mui.js?v=21','mui.js?v=23'),('mui.js?v=22','mui.js?v=23'),('mui.css?v=46','mui.css?v=48'),('mui.css?v=47','mui.css?v=48'),('style.css?v=85','style.css?v=86')]:
+          for a,b in [('style.css?v=84','style.css?v=87'),('mui.css?v=45','mui.css?v=49'),('mui.js?v=20','mui.js?v=24'),('mui.js?v=21','mui.js?v=24'),('mui.js?v=22','mui.js?v=24'),('mui.js?v=23','mui.js?v=24'),('mui.css?v=46','mui.css?v=49'),('mui.css?v=47','mui.css?v=49'),('mui.css?v=48','mui.css?v=49'),('mui.css?v=47','mui.css?v=48'),('style.css?v=85','style.css?v=87'),('style.css?v=86','style.css?v=87')]:
               t=t.replace(a,b)
           open('index.html','w').write(t)
           js=open('mui.js').read()
@@ -36,6 +37,7 @@ jobs:
           css=open('mui.css').read()
           if 'v48 overrides' not in css:
               open('mui.css','a').write(__import__('base64').b64decode('Ci8qIC0tLS0gdjQ4IG92ZXJyaWRlcyAtLS0tICovCiN3b3JrIGFydGljbGUucHJvamVjdCAucHJvamVjdF9faW5kZXh7ZGlzcGxheTpub25lIWltcG9ydGFudH0KI3dvcmsgYXJ0aWNsZS5wcm9qZWN0IC5wcm9qZWN0X19tZWRpYSBpbWd7b2JqZWN0LWZpdDpjb3ZlciFpbXBvcnRhbnQ7b2JqZWN0LXBvc2l0aW9uOjUwJSAwIWltcG9ydGFudH0KQG1lZGlhIChtYXgtd2lkdGg6NzYwcHgpewogIC5uYXZfX3Rvb2wtZ2x5cGh7Zm9udC1zaXplOjAhaW1wb3J0YW50O2xpbmUtaGVpZ2h0OjAhaW1wb3J0YW50fQogIC5uYXZfX3Rvb2wtLWxhbmcgLm5hdl9fdG9vbC1nbHlwaDo6YWZ0ZXJ7Y29udGVudDoiQVIiO2ZvbnQtc2l6ZToxMXB4O2ZvbnQtd2VpZ2h0OjYwMDtsZXR0ZXItc3BhY2luZzouMDZlbTtsaW5lLWhlaWdodDoxfQogIC5uYXZfX3Rvb2w6bm90KC5uYXZfX3Rvb2wtLWxhbmcpIC5uYXZfX3Rvb2wtZ2x5cGg6OmFmdGVye2NvbnRlbnQ6IlwyNUQwIjtmb250LXNpemU6MTVweDtsaW5lLWhlaWdodDoxfQp9Cg==').decode())
+          print('stylecss lines', sum(1 for _ in open('style.css')))
           print('maxW', 'var maxW=' in open('mui.js').read(), 'clip', "overflow-x','clip'" in open('mui.js').read())
           PY
           grep -o 'mui.js?v=[0-9]*' index.html | head -1
