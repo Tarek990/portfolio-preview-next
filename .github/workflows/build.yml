@@ -64,8 +64,8 @@ jobs:
           done
           grep -c nav-lock.js out/index.html
           for f in out/index.html out/about.html out/about/index.html; do
-            if [ -f "$f" ]; then sed -i 's#</head>#<link rel="stylesheet" href="/portfolio-preview-next/mui.css?v=23"></head>#' "$f"; sed -i 's#</body>#<script src="/portfolio-preview-next/mui.js?v=9" defer></script></body>#' "$f"; fi
-            if [ -f "$f" ]; then sed -i 's#</body>#<script>(function(){var h=document.querySelector("header.nav");if(h){if(h.parentElement!==document.body){document.body.appendChild(h);}}}());</script></body>#' "$f"; fi
+            if [ -f "$f" ]; then sed -i 's#</head>#<link rel="stylesheet" href="/portfolio-preview-next/mui.css?v=24"></head>#' "$f"; sed -i 's#</body>#<script src="/portfolio-preview-next/mui.js?v=9" defer></script></body>#' "$f"; fi
+            if [ -f "$f" ]; then sed -i 's#</body>#<script>(function(){var H=document.querySelector("header.nav");if(H){if(H.parentElement!==document.body){document.body.appendChild(H);}}function S(){var A=[].slice.call(document.querySelectorAll(".nav__links a")),B=[].slice.call(document.querySelectorAll(".mbar button"));for(var i=0;i<3;i++){if(A[i]){if(B[i]){var s=B[i].querySelector("span");if(s){s.textContent=A[i].textContent.trim();}}}}var T=document.querySelector(".msheet");if(T){var R=[].slice.call(T.querySelectorAll("a"));for(var j=0;j<R.length;j++){if(A[j]){var u=R[j].querySelector("span");if(u){u.textContent=A[j].textContent.trim();}}}}window.dispatchEvent(new Event("hashchange"));}document.addEventListener("click",function(e){var t=e.target;while(t){if(t.id==="langBtn"){setTimeout(S,600);return;}t=t.parentElement;}},true);})();</script></body>#' "$f"; fi
           done
           grep -c mui.js out/index.html
       - name: Bump nav css version
