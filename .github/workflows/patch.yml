@@ -112,4 +112,4 @@ jobs:
           git config user.email "gh-actions@users.noreply.github.com"
           git add -A
           git commit -m "patch assets" || true
-          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:gh-pages
+          git push origin HEAD:gh-pages
