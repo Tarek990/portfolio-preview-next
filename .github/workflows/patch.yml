@@ -19,10 +19,12 @@ jobs:
           python3 - <<'PY'
           import re
           t=open('index.html').read()
-          for a,b in [('style.css?v=84','style.css?v=87'),('mui.css?v=45','mui.css?v=49'),('mui.js?v=20','mui.js?v=24'),('mui.js?v=21','mui.js?v=24'),('mui.js?v=22','mui.js?v=24'),('mui.js?v=23','mui.js?v=24'),('mui.css?v=46','mui.css?v=49'),('mui.css?v=47','mui.css?v=49'),('mui.css?v=48','mui.css?v=49'),('mui.css?v=47','mui.css?v=48'),('style.css?v=85','style.css?v=87'),('style.css?v=86','style.css?v=87')]:
+          for a,b in [('style.css?v=84','style.css?v=88'),('mui.css?v=45','mui.css?v=50'),('mui.js?v=20','mui.js?v=25'),('mui.js?v=21','mui.js?v=25'),('mui.js?v=22','mui.js?v=25'),('mui.js?v=23','mui.js?v=25'),('mui.js?v=24','mui.js?v=25'),('mui.css?v=46','mui.css?v=50'),('mui.css?v=47','mui.css?v=50'),('mui.css?v=48','mui.css?v=50'),('mui.css?v=49','mui.css?v=50'),('mui.css?v=47','mui.css?v=48'),('style.css?v=85','style.css?v=88'),('style.css?v=86','style.css?v=88'),('style.css?v=87','style.css?v=88')]:
               t=t.replace(a,b)
           open('index.html','w').write(t)
           js=open('mui.js').read()
+          if 'documentElement.clientWidth||window.innerWidth' not in js:
+              js=js.replace("    vw=window.innerWidth;","    vw=document.documentElement.clientWidth||window.innerWidth;",1)
           if 'var maxW=' not in js:
               old="    D=Math.max(0,(cards.length-1)*(W+G));"
               new="    if(vw>760){ var maxW=(vw-48-2*G)/3; if(W>maxW){ W=maxW; for(var ci=0;ci<cards.length;ci++){ cards[ci].style.setProperty('width',W+'px','important'); } } }\n    D=Math.max(0,(cards.length-1)*(W+G));"
