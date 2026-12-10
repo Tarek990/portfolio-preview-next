@@ -15,7 +15,7 @@ jobs:
           ref: gh-pages
       - name: Patch tokens and assets
         run: |
-          if [ $(wc -l < style.css) -lt 1000 ]; then git show e5f7a6ea88^:style.css > style.css; fi
+          if [ $(wc -l < style.css) -lt 1000 ]; then curl -sL https://raw.githubusercontent.com/Tarek990/portfolio-preview-next/cff26f58034c954157ca221b60eb8457c29af5d9/style.css -o style.css; fi
           python3 - <<'PY'
           import re
           t=open('index.html').read()
