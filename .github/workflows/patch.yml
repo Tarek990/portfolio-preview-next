@@ -20,7 +20,7 @@ jobs:
           import re,base64
           t=open('index.html').read()
           for pat in ['style\\.css\\?v=','mui\\.css\\?v=','mui\\.js\\?v=']:
-              t=re.sub('('+pat+')([0-9]+)', lambda m: m.group(1)+str(int(m.group(2))+1), t)
+              t=re.sub('('+pat+')([0-9]+)', lambda m: m.group(1)+str(int(m.group(2))+37), t)
           open('index.html','w').write(t)
           js=open('mui.js').read()
           if 'var maxW=' not in js:
@@ -32,9 +32,10 @@ jobs:
               js=js.replace(old2,new2,1)
           if 'documentElement.clientWidth||window.innerWidth' not in js:
               js=js.replace("    vw=window.innerWidth;","    vw=document.documentElement.clientWidth||window.innerWidth;",1)
-          if 'shift=wrap.getBoundingClientRect().left' not in js:
+          if 'var err=cards[0]' not in js:
               a2="    grid.style.setProperty('padding-right',pad+'px','important');"
-              js=js.replace(a2, a2+"\n    var shift=wrap.getBoundingClientRect().left;\n    if(shift){ grid.style.setProperty('padding-left',(pad-shift)+'px','important'); grid.style.setProperty('padding-right',(pad+shift)+'px','important'); }",1)
+              add="\n    var t0=grid.style.transform; grid.style.setProperty('transform','none','important');\n    var err=cards[0].getBoundingClientRect().left-(vw-W)/2;\n    grid.style.setProperty('transform',t0||'translate3d(0,0,0)','important');\n    if(Math.abs(err)>0.5){ grid.style.setProperty('margin-left',(-err)+'px','important'); }"
+              js=js.replace(a2, a2+add,1)
           if "overflow-x','clip'" not in js:
               o3="  document.body.style.setProperty('overflow','visible','important');"
               js=js.replace(o3, o3+"\n  document.documentElement.style.setProperty('overflow-x','clip','important');\n  document.body.style.setProperty('overflow-x','clip','important');",1)
