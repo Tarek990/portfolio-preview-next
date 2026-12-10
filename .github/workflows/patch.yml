@@ -55,6 +55,10 @@ jobs:
               open('app.css','wb').write(_css)
               h=h.replace('</head>','<link rel="stylesheet" href="/portfolio-preview-next/app.css"/></head>',1)
           open('index.html','w').write(h)
+          h=open('index.html').read()
+          if 'te-zfix' not in h:
+              h=h.replace('</head>','<style id="te-zfix">.spacefx{z-index:-2!important}.toyfx{z-index:-2!important}.section,.contact{position:relative;z-index:1}</style></head>',1)
+          open('index.html','w').write(h)
           print('logo', 'te-preloader' in h, 'nav__logo-img' in h)
           js=open('mui.js').read()
           if 'var maxW=' not in js:
