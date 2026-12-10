@@ -1,0 +1,376 @@
+3:I[4080,["223","static/chunks/223-1a32f38ccbe32548.js","301","static/chunks/app/about/page-2f1c6a9a88b6f607.js"],""]
+4:I[9275,[],""]
+5:I[1343,[],""]
+2:T3ccc,<div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor__dot"></span>
+      <span class="cursor__ring"><span class="cursor__label">View</span></span>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor-light" id="cursorLight" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="nav" id="nav">
+      <a class="nav__logo" href="index.html" aria-label="Tarek Eltohamy — home">
+        <span class="nav__logo-mark">TE</span>
+        <span class="nav__logo-dot"></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Sections">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="index.html#work">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="btn btn--sm btn--lime" href="index.html#contact" data-magnetic>
+        <span>Let's talk</span>
+      </a>
+      <button class="nav__burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <header class="page-head">
+        <p class="page-head__crumb" data-reveal>
+          <a href="index.html">Home</a> / About
+        </p>
+        <h1 data-reveal style="--d: 60ms">
+          Front-end developer in Egypt, building interfaces in React and Next.js
+        </h1>
+        <p class="page-head__lede" data-reveal style="--d: 140ms">
+          I'm Tarek Eltohamy. I take a design and turn it into a working
+          interface: components that hold together, state that behaves, layouts
+          that survive every screen width, and pages that load quickly on a real
+          phone. This page is the long version of who I am and what I do.
+        </p>
+      </header>
+
+      <div class="prose">
+        <div class="prose__inner">
+          <h2>Who I am</h2>
+          <p>
+            I'm a front-end developer based in <strong>Mansoura, Egypt</strong>,
+            and I've been building for the web since I was studying. My degree is
+            a B.Sc. in <strong>Artificial Intelligence</strong> from Delta
+            University for Science and Technology (2021–2025), but the part of
+            the work that stuck was the interface: the point where a design,
+            a data source and a person clicking meet.
+          </p>
+          <p>
+            Since then I've worked as a front-end intern at
+            <strong>Zikola</strong>, built UI at
+            <strong>Codveda</strong> in the summer of 2024, and delivered
+            <strong>8+ landing pages and small web apps</strong> for clients as a
+            freelancer. Along the way I've worked on a construction-materials
+            marketplace, a medical practice website, two admin dashboards and a
+            multilingual e-commerce storefront. Most of that is React and
+            Next.js, written in TypeScript, styled with Tailwind CSS.
+          </p>
+          <p>
+            What I care about is the unglamorous half of front-end work: the
+            empty state nobody designed, the loading skeleton that stops the
+            layout from jumping, the table that still scrolls on a 360px phone,
+            the button that can't be double-clicked into a duplicate order. A
+            page that looks right in a screenshot and falls apart under real
+            clicks isn't finished.
+          </p>
+
+          <dl class="fact-grid">
+            <div class="fact">
+              <dt>Based in</dt>
+              <dd>Mansoura, Dakahlia, Egypt</dd>
+            </div>
+            <div class="fact">
+              <dt>Focus</dt>
+              <dd>React, Next.js, TypeScript, Tailwind CSS</dd>
+            </div>
+            <div class="fact">
+              <dt>Languages</dt>
+              <dd>Arabic (native), English</dd>
+            </div>
+            <div class="fact">
+              <dt>Open to</dt>
+              <dd>Front-end roles and freelance projects</dd>
+            </div>
+          </dl>
+
+          <h2>What I do</h2>
+
+          <h3>React and Next.js interfaces</h3>
+          <p>
+            Component-based front ends with reusable pieces, typed props, and
+            routing that makes sense to whoever reads the code next. In Next.js
+            that means the App Router, server components where they earn their
+            place, and metadata and page structure that search engines and
+            screen readers can both read.
+          </p>
+
+          <h3>Dashboards and admin tools</h3>
+          <p>
+            Sign-in protected applications with tables, filters, forms and data
+            views: the screens people use for eight hours a day. That work is
+            mostly about clarity and state, not decoration, and it's where I've
+            spent a good part of the last year (Panda and a second analytics
+            dashboard).
+          </p>
+
+          <h3>E-commerce and marketplaces</h3>
+          <p>
+            Storefronts with carts, quantities, price calculations and
+            multilingual content, plus a marketplace with product categories,
+            search, location-based availability and quote requests (Benaa). Cart
+            logic is state management with real money attached, so it gets built
+            and tested carefully.
+          </p>
+
+          <h3>Landing pages and client sites</h3>
+          <p>
+            Marketing and business sites where the goals are different: load
+            fast, look right on a phone, and convert. I've delivered more than
+            eight of these for clients, from a medical practice site to
+            single-page product landing pages.
+          </p>
+
+          <h2>Technologies I use</h2>
+          <ul>
+            <li>
+              <strong>Languages:</strong> JavaScript (ES6+), TypeScript, HTML5,
+              CSS3
+            </li>
+            <li>
+              <strong>Frameworks and styling:</strong> React, Next.js, Tailwind
+              CSS, Bootstrap
+            </li>
+            <li>
+              <strong>State and data:</strong> Redux Toolkit, REST APIs, async
+              data handling, loading and error states
+            </li>
+            <li>
+              <strong>Tools and workflow:</strong> Git, GitHub, npm, responsive
+              design, cross-browser testing, GitHub Pages deployments
+            </li>
+          </ul>
+
+          <h2>Experience</h2>
+
+          <h3>Front-End Developer — Geexar (2026 – present)</h3>
+          <p>
+            Currently building front-end interfaces with React, Next.js and
+            TypeScript as part of the Geexar team.
+          </p>
+
+          <h3>Front-End Developer — Freelance (2024 – present)</h3>
+          <p>
+            Delivered 8+ landing pages and small web applications for clients
+            using HTML, CSS, JavaScript and React. Translated client
+            requirements into responsive interfaces and worked through
+            cross-browser compatibility until the pages behaved everywhere.
+          </p>
+
+          <h3>Frontend Developer Intern — Zikola, Mansoura</h3>
+          <p>
+            Built interactive UI components with React and TypeScript and
+            managed application state with Redux Toolkit. Worked with the team on
+            usability and front-end improvements.
+          </p>
+
+          <h3>Front-End Intern — Codveda (June – August 2024)</h3>
+          <p>
+            Developed React and JavaScript UI components and worked with the team
+            on responsive layouts.
+          </p>
+
+          <h2>Selected projects</h2>
+          <ul>
+            <li>
+              <a href="https://benaa.com.sa/ar" target="_blank" rel="noopener"
+                >Benaa</a
+              >
+              — construction-materials marketplace: product categories, search,
+              location-based availability, cart and quote requests.
+            </li>
+            <li>
+              <a href="https://drwaelmansour.com/ar" target="_blank" rel="noopener"
+                >Dr Wael Mansour</a
+              >
+              — medical practice website: doctor profile, clinical services,
+              articles and patient FAQs.
+            </li>
+            <li>
+              <a href="https://panda-f.geexar.dev/" target="_blank" rel="noopener"
+                >Panda</a
+              >
+              — sign-in protected admin dashboard.
+            </li>
+            <li>
+              <a
+                href="https://e-commerce-store-gray-one.vercel.app/"
+                target="_blank"
+                rel="noopener"
+                >E-Commerce Store</a
+              >
+              — Next.js storefront with a Redux cart, quantity and price logic,
+              and multilingual support through next-intl.
+            </li>
+            <li>
+              <a
+                href="https://e-commerce-ts-six.vercel.app/"
+                target="_blank"
+                rel="noopener"
+                >E-Commerce TS</a
+              >
+              — typed storefront build with product grid, cart state and checkout
+              flow.
+            </li>
+            <li>
+              <a
+                href="https://dashboard-rho-five-14.vercel.app/"
+                target="_blank"
+                rel="noopener"
+                >Dashboard</a
+              >
+              — analytics-style admin dashboard with charts, tables and filterable
+              data.
+            </li>
+          </ul>
+
+          <h2>Education and certificates</h2>
+          <ul>
+            <li>
+              <strong>B.Sc. Artificial Intelligence</strong> — Delta University
+              for Science and Technology, October 2021 – June 2025
+            </li>
+            <li>
+              <strong>Front-End Certificate</strong> — SEF Academy, 2025
+            </li>
+            <li>
+              <strong>Front-End Development Internship</strong> — Codveda, 2024
+            </li>
+          </ul>
+
+          <h2>How I work</h2>
+          <p>
+            I start from the design and the data: what the page has to show, what
+            it shows while the data is loading, and what it shows when there is
+            nothing to show. Then I build it in components, smallest piece first,
+            so the same button or card isn't written five times. After that it's
+            breakpoints and edges: 360px, tablet, wide desktop, long names,
+            missing images, slow networks.
+          </p>
+          <p>
+            I write in TypeScript where the project allows it, because the types
+            catch the mistakes I'd otherwise catch in review. I use Git for
+            everything, keep commits readable, and I'd rather ask a question
+            early than deliver the wrong screen on time.
+          </p>
+          <p>
+            Right now I'm going deeper on the parts of the job that sit behind the
+            interface: how JavaScript actually runs, how a server serves a build,
+            and what happens when a deploy goes wrong. It makes me better at
+            telling a front-end bug from a back-end one, which is half the
+            argument in a real team.
+          </p>
+
+          <h2>Questions people ask</h2>
+          <div class="faq">
+            <details>
+              <summary>What does a front-end developer do?</summary>
+              <p>
+                A front-end developer turns a design into the interface people
+                actually use in the browser: layout, components, states, forms
+                and the calls to the API behind them. It also covers making that
+                interface work at every screen size, behave correctly when data
+                is slow or missing, and stay fast to load.
+              </p>
+            </details>
+            <details>
+              <summary>What technologies does Tarek Eltohamy work with?</summary>
+              <p>
+                React, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3 and
+                Tailwind CSS, with Redux Toolkit for state and REST APIs for
+                data. Bootstrap, Git and GitHub are part of the daily toolset.
+              </p>
+            </details>
+            <details>
+              <summary>Is Tarek available for hire or freelance work?</summary>
+              <p>
+                Yes. He is open to front-end roles and freelance projects. The
+                fastest way to reach him is email at
+                <a href="mailto:tarekeltohamy74@gmail.com"
+                  >tarekeltohamy74@gmail.com</a
+                >
+                or a message on
+                <a
+                  href="https://www.linkedin.com/in/tarek-eltohamy-7796192b2"
+                  target="_blank"
+                  rel="noopener"
+                  >LinkedIn</a
+                >.
+              </p>
+            </details>
+            <details>
+              <summary>Where is Tarek based, and can he work remotely?</summary>
+              <p>
+                He is based in Mansoura, Egypt, and works remotely with clients
+                and teams. He writes in Arabic and English.
+              </p>
+            </details>
+            <details>
+              <summary>What kind of projects has he built?</summary>
+              <p>
+                A construction-materials marketplace (Benaa), a medical practice
+                website (Dr Wael Mansour), an admin dashboard (Panda), a
+                multilingual Next.js storefront with a Redux cart, a TypeScript
+                e-commerce build, a second admin dashboard, and a set of client
+                landing pages.
+              </p>
+            </details>
+            <details>
+              <summary>Does he work with React and Next.js only?</summary>
+              <p>
+                React and Next.js are the main tools, but the same work is done in
+                plain JavaScript and TypeScript, with Bootstrap or plain CSS where
+                the project calls for it. The framework is a detail; the
+                interface, its states and its performance are the job.
+              </p>
+            </details>
+          </div>
+
+          <h2>Work with me</h2>
+          <p>
+            If you're hiring for a front-end role, or you have a project that
+            needs a front end built properly, send me the details: what it is,
+            what stack it runs on, and when it needs to be live. I'll tell you
+            honestly whether I'm the right fit.
+          </p>
+          <p>
+            <a href="mailto:tarekeltohamy74@gmail.com">tarekeltohamy74@gmail.com</a>
+            · <a href="tel:+201009003499">+20 100 900 3499</a> ·
+            <a href="https://github.com/Tarek990" target="_blank" rel="noopener"
+              >GitHub</a
+            >
+            ·
+            <a
+              href="https://www.linkedin.com/in/tarek-eltohamy-7796192b2"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >
+          </p>
+          <p>
+            <a class="link-more" href="index.html#work">See the work <i>→</i></a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="year">2026</span> Tarek Eltohamy</span>
+      <span class="footer__note">Front-end developer based in Mansoura, Egypt.</span>
+      <a class="footer__top" href="index.html">Back to home ↑</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
+0:["bpFmBZNlt92lxVL2b6HwX",[[["",{"children":["about",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",{"children":["about",{"children":["__PAGE__",{},[["$L1",[["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"src":"/portfolio-preview-next/about-blocks.js?v=2","strategy":"afterInteractive"}],["$","$L3",null,{"src":"/portfolio-preview-next/about-i18n.js?v=5","strategy":"afterInteractive"}],["$","$L3",null,{"src":"/portfolio-preview-next/main.js?v=85","strategy":"afterInteractive"}],["$","$L3",null,{"src":"/portfolio-preview-next/site-i18n.js?v=7","strategy":"afterInteractive"}],["$","$L3",null,{"src":"/portfolio-preview-next/motion-extra.js?v=9","strategy":"afterInteractive"}],["$","$L3",null,{"src":"/portfolio-preview-next/ar-name.js?v=3","strategy":"afterInteractive"}],["$","$L3",null,{"src":"/portfolio-preview-next/rtl-glyph.js?v=6","strategy":"afterInteractive"}]]],null],null]},["$","$L4",null,{"parallelRouterKey":"children","segmentPath":["children","about","children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","notFoundStyles":"$undefined","styles":null}],null]},[["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","meta",null,{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","link",null,{"rel":"icon","type":"image/svg+xml","href":"/portfolio-preview-next/icon.svg"}],["$","link",null,{"rel":"icon","type":"image/png","sizes":"32x32","href":"/portfolio-preview-next/favicon-32.png"}],["$","link",null,{"rel":"apple-touch-icon","sizes":"180x180","href":"/portfolio-preview-next/apple-touch-icon.png"}],["$","link",null,{"rel":"manifest","href":"/portfolio-preview-next/site.webmanifest"}],["$","meta",null,{"name":"theme-color","content":"#0a0806"}],["$","meta",null,{"property":"og:type","content":"website"}],["$","meta",null,{"property":"og:title","content":"Tarek Eltohamy - Front-End Developer"}],["$","meta",null,{"property":"og:description","content":"I build responsive interfaces that hold up in the real world: dashboards, storefronts and landing pages, wired to real APIs and tuned until they feel quick."}],["$","link",null,{"rel":"stylesheet","href":"/portfolio-preview-next/style.css?v=84"}],["$","link",null,{"rel":"stylesheet","href":"/portfolio-preview-next/site-ui.css?v=32"}],["$","link",null,{"rel":"stylesheet","href":"/portfolio-preview-next/nav-compact.css?v=2"}]]}],["$","body",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","segmentPath":["children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":"404"}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],"notFoundStyles":[],"styles":null}]}]]}],null],null],[null,[null,"$L6"]]]]]
+6:[["$","meta","0",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","1",{"charSet":"utf-8"}],["$","title","2",{"children":"Tarek Eltohamy - Front-End Developer"}]]
+1:null
