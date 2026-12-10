@@ -1,0 +1,42 @@
+name: Patch asset tokens
+on:
+  workflow_run:
+    workflows: ["Build Next export to gh-pages"]
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - name: Patch tokens and assets
+        run: |
+          python3 - <<'PY'
+          import re
+          t=open('index.html').read()
+          t=t.replace('style.css?v=84','style.css?v=85').replace('mui.css?v=45','mui.css?v=46').replace('mui.js?v=20','mui.js?v=21')
+          open('index.html','w').write(t)
+          js=open('mui.js').read()
+          if 'var maxW=' not in js:
+              old="    D=Math.max(0,(cards.length-1)*(W+G));"
+              new="    if(vw>760){ var maxW=(vw-48-2*G)/3; if(W>maxW){ W=maxW; for(var ci=0;ci<cards.length;ci++){ cards[ci].style.setProperty('width',W+'px','important'); } } }\n    D=Math.max(0,(cards.length-1)*(W+G));"
+              js=js.replace(old,new,1)
+              old2="    wrap.style.setProperty('height',(D+window.innerHeight)+'px','important');"
+              new2=old2+"\n    var Hc=grid.getBoundingClientRect().height;\n    var tail=Math.max(0,(window.innerHeight-Hc)/2-24);\n    wrap.style.setProperty('margin-bottom',(-tail)+'px','important');"
+              js=js.replace(old2,new2,1)
+              open('mui.js','w').write(js)
+          css=open('mui.css').read()
+          if 'project__index' not in css:
+              open('mui.css','a').write(__import__('base64').b64decode('Ci8qIC0tLS0gdjQ2IG92ZXJyaWRlcyAtLS0tICovCiN3b3JrIGFydGljbGUucHJvamVjdCAucHJvamVjdF9faW5kZXh7ZGlzcGxheTpub25lIWltcG9ydGFudH0KI3dvcmsgYXJ0aWNsZS5wcm9qZWN0IC5wcm9qZWN0X19tZWRpYSBpbWd7b2JqZWN0LWZpdDpjb3ZlciFpbXBvcnRhbnQ7b2JqZWN0LXBvc2l0aW9uOjUwJSAwJSFpbXBvcnRhbnR9CkBtZWRpYSAobWF4LXdpZHRoOjc2MHB4KXsKICAubmF2X190b29sLWdseXBoe2ZvbnQtc2l6ZTowIWltcG9ydGFudDtsaW5lLWhlaWdodDowIWltcG9ydGFudH0KICAubmF2X190b29sLS1sYW5nIC5uYXZfX3Rvb2wtZ2x5cGg6OmFmdGVye2NvbnRlbnQ6IkFSIjtmb250LXNpemU6MTFweDtmb250LXdlaWdodDo2MDA7bGV0dGVyLXNwYWNpbmc6LjA2ZW07bGluZS1oZWlnaHQ6MX0KICAubmF2X190b29sOm5vdCgubmF2X190b29sLS1sYW5nKSAubmF2X190b29sLWdseXBoOjphZnRlcntjb250ZW50OiJcMjVEMCI7Zm9udC1zaXplOjE1cHg7bGluZS1oZWlnaHQ6MX0KfQo=').decode())
+          print('patched', 'maxW' in open('mui.js').read())
+          PY
+          grep -o 'style.css?v=[0-9]*' index.html | head -1
+          git config user.name "gh-actions"
+          git config user.email "gh-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "bump asset tokens and patch assets" || true
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:gh-pages
