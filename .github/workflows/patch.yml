@@ -59,6 +59,12 @@ jobs:
           if 'te-zfix' not in h:
               h=h.replace('</head>','<style id="te-zfix">.spacefx{z-index:-2!important}.toyfx{z-index:-2!important}.section,.contact{position:relative;z-index:1}html[data-theme="light"] .nav__logo:hover .nav__logo-mark .nav__logo-img{filter:brightness(.22) saturate(1.15)}</style></head>',1)
           open('index.html','w').write(h)
+          import urllib.request as _u2
+          _mj=_u2.urlopen('https://raw.githubusercontent.com/Tarek990/portfolio-preview-next/main/assets/motion.js').read().decode()
+          h=open('index.html').read()
+          if 'id="te-motion"' not in h:
+              h=h.replace('</body>','<script id="te-motion">'+_mj+'</script></body>',1)
+          open('index.html','w').write(h)
           import urllib.request as _u
           _ib=_u.urlopen('https://raw.githubusercontent.com/Tarek990/portfolio-preview-next/main/assets/icons.b64').read().decode()
           for _ln in _ib.strip().split('\n'):
