@@ -18,7 +18,7 @@ jobs:
           python3 - <<'PY'
           import re
           t=open('index.html').read()
-          for a,b in [('style.css?v=84','style.css?v=86'),('mui.css?v=45','mui.css?v=47'),('mui.js?v=20','mui.js?v=22'),('mui.js?v=21','mui.js?v=22'),('mui.css?v=46','mui.css?v=47'),('style.css?v=85','style.css?v=86')]:
+          for a,b in [('style.css?v=84','style.css?v=86'),('mui.css?v=45','mui.css?v=48'),('mui.js?v=20','mui.js?v=23'),('mui.js?v=21','mui.js?v=23'),('mui.js?v=22','mui.js?v=23'),('mui.css?v=46','mui.css?v=48'),('mui.css?v=47','mui.css?v=48'),('style.css?v=85','style.css?v=86')]:
               t=t.replace(a,b)
           open('index.html','w').write(t)
           js=open('mui.js').read()
@@ -29,18 +29,18 @@ jobs:
               old2="    wrap.style.setProperty('height',(D+window.innerHeight)+'px','important');"
               new2=old2+"\n    var Hc=grid.getBoundingClientRect().height;\n    var tail=Math.max(0,(window.innerHeight-Hc)/2-24);\n    wrap.style.setProperty('margin-bottom',(-tail)+'px','important');"
               js=js.replace(old2,new2,1)
-          if "wrap.style.setProperty('left','auto'" not in js:
-              anchor="  wrap.appendChild(stick); stick.appendChild(grid);"
-              js=js.replace(anchor, anchor+"\n  wrap.style.setProperty('width','100%','important');\n  wrap.style.setProperty('left','auto','important');\n  wrap.style.setProperty('margin-left','0','important');\n  stick.style.setProperty('width','100%','important');",1)
+          if "overflow-x','clip'" not in js:
+              old3="  document.body.style.setProperty('overflow','visible','important');"
+              js=js.replace(old3, old3+"\n  document.documentElement.style.setProperty('overflow-x','clip','important');\n  document.body.style.setProperty('overflow-x','clip','important');",1)
           open('mui.js','w').write(js)
           css=open('mui.css').read()
-          if 'project__index' not in css:
-              open('mui.css','a').write(__import__('base64').b64decode('Ci8qIC0tLS0gdjQ2IG92ZXJyaWRlcyAtLS0tICovCiN3b3JrIGFydGljbGUucHJvamVjdCAucHJvamVjdF9faW5kZXh7ZGlzcGxheTpub25lIWltcG9ydGFudH0KI3dvcmsgYXJ0aWNsZS5wcm9qZWN0IC5wcm9qZWN0X19tZWRpYSBpbWd7b2JqZWN0LWZpdDpjb3ZlciFpbXBvcnRhbnQ7b2JqZWN0LXBvc2l0aW9uOjUwJSAwJSFpbXBvcnRhbnR9CkBtZWRpYSAobWF4LXdpZHRoOjc2MHB4KXsKICAubmF2X190b29sLWdseXBoe2ZvbnQtc2l6ZTowIWltcG9ydGFudDtsaW5lLWhlaWdodDowIWltcG9ydGFudH0KICAubmF2X190b29sLS1sYW5nIC5uYXZfX3Rvb2wtZ2x5cGg6OmFmdGVye2NvbnRlbnQ6IkFSIjtmb250LXNpemU6MTFweDtmb250LXdlaWdodDo2MDA7bGV0dGVyLXNwYWNpbmc6LjA2ZW07bGluZS1oZWlnaHQ6MX0KICAubmF2X190b29sOm5vdCgubmF2X190b29sLS1sYW5nKSAubmF2X190b29sLWdseXBoOjphZnRlcntjb250ZW50OiJcMjVEMCI7Zm9udC1zaXplOjE1cHg7bGluZS1oZWlnaHQ6MX0KfQo=').decode())
-          print('maxW', 'var maxW=' in open('mui.js').read(), 'clip', "left','auto'" in open('mui.js').read())
+          if 'v48 overrides' not in css:
+              open('mui.css','a').write(__import__('base64').b64decode('Ci8qIC0tLS0gdjQ4IG92ZXJyaWRlcyAtLS0tICovCiN3b3JrIGFydGljbGUucHJvamVjdCAucHJvamVjdF9faW5kZXh7ZGlzcGxheTpub25lIWltcG9ydGFudH0KI3dvcmsgYXJ0aWNsZS5wcm9qZWN0IC5wcm9qZWN0X19tZWRpYSBpbWd7b2JqZWN0LWZpdDpjb3ZlciFpbXBvcnRhbnQ7b2JqZWN0LXBvc2l0aW9uOjUwJSAwIWltcG9ydGFudH0KQG1lZGlhIChtYXgtd2lkdGg6NzYwcHgpewogIC5uYXZfX3Rvb2wtZ2x5cGh7Zm9udC1zaXplOjAhaW1wb3J0YW50O2xpbmUtaGVpZ2h0OjAhaW1wb3J0YW50fQogIC5uYXZfX3Rvb2wtLWxhbmcgLm5hdl9fdG9vbC1nbHlwaDo6YWZ0ZXJ7Y29udGVudDoiQVIiO2ZvbnQtc2l6ZToxMXB4O2ZvbnQtd2VpZ2h0OjYwMDtsZXR0ZXItc3BhY2luZzouMDZlbTtsaW5lLWhlaWdodDoxfQogIC5uYXZfX3Rvb2w6bm90KC5uYXZfX3Rvb2wtLWxhbmcpIC5uYXZfX3Rvb2wtZ2x5cGg6OmFmdGVye2NvbnRlbnQ6IlwyNUQwIjtmb250LXNpemU6MTVweDtsaW5lLWhlaWdodDoxfQp9Cg==').decode())
+          print('maxW', 'var maxW=' in open('mui.js').read(), 'clip', "overflow-x','clip'" in open('mui.js').read())
           PY
-          grep -o 'style.css?v=[0-9]*\|mui.js?v=[0-9]*' index.html | head -2
+          grep -o 'mui.js?v=[0-9]*' index.html | head -1
           git config user.name "gh-actions"
           git config user.email "gh-actions@users.noreply.github.com"
           git add -A
-          git commit -m "bump asset tokens and patch assets" || true
+          git commit -m "patch assets v48" || true
           git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:gh-pages
