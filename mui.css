@@ -219,3 +219,15 @@ html[data-theme="light"] #work article.project .project__media{box-shadow:0 0 0 
   .nav__tool--lang .nav__tool-glyph::after{content:"AR";font-size:11px;font-weight:600;letter-spacing:.06em;line-height:1}
   .nav__tool:not(.nav__tool--lang) .nav__tool-glyph::after{content:"\25D0";font-size:15px;line-height:1}
 }
+
+/* ---- strip overrides v6 ---- */
+#work article.project .project__index{display:none!important}
+#work article.project .project__media img{object-fit:cover!important;object-position:50% 0!important;width:100%!important;height:100%!important;max-width:100%!important;margin-left:0!important}
+@media (min-width:761px){ #work .work__gridwrap{margin-left:calc(-50vw - 41px)!important} }
+@media (max-width:760px){
+  .nav__tool-glyph{font-size:0!important;line-height:0!important}
+  .nav__tool--lang .nav__tool-glyph::after{content:"AR";font-size:11px;font-weight:600;letter-spacing:.06em;line-height:1}
+  .nav__tool:not(.nav__tool--lang) .nav__tool-glyph::after{content:"\25D0";font-size:15px;line-height:1}
+}
+/* experience: wider gap between roles */
+#experience .timeline__item{padding-bottom:110px!important}

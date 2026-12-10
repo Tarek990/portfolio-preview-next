@@ -151,7 +151,15 @@
     </script>
     <link rel="stylesheet" href="site-ui.css?v=30" />
     <link rel="stylesheet" href="nav-compact.css?v=13" />
-<link rel="stylesheet" href="/portfolio-preview-next/mui.css?v=46"></head>
+<link rel="stylesheet" href="/portfolio-preview-next/mui.css?v=46"><style id="te-dock">@media (max-width:900px){
+.mbar{isolation:isolate}
+.mbar button{position:relative;z-index:2}
+.mbar__ind{background:transparent!important;box-shadow:none!important}
+.te-liquid{position:absolute;top:6px;left:0;height:52px;width:88px;border-radius:22px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.28);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -8px 16px rgba(255,255,255,.10) inset,0 10px 26px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(10px) saturate(1.9) brightness(1.12);backdrop-filter:blur(10px) saturate(1.9) brightness(1.12);transition:transform .34s cubic-bezier(.34,1.32,.64,1),width .34s cubic-bezier(.34,1.32,.64,1)}
+.te-liquid.stretch{transition:transform .12s ease-out,width .12s ease-out}
+.te-liquid::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(62% 130% at 50% -25%,rgba(255,255,255,.42),rgba(255,255,255,0) 70%);opacity:.75}
+html[data-theme=light] .te-liquid{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.6));border-color:rgba(60,40,20,.16);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 8px 22px rgba(60,40,20,.18)}
+}</style></head>
   <body>
     <div class="cursor" id="cursor" aria-hidden="true">
       <span class="cursor__dot"></span>
@@ -528,5 +536,95 @@
     <script src="site-i18n.js?v=5"></script>
     <script src="main.js"></script>
   <script src="rtl-glyph.js?v=6"></script>
-<script src="/portfolio-preview-next/nav-lock.js?v=2" defer></script><script src="/portfolio-preview-next/mui.js?v=21" defer></script><script>(function(){var H=document.querySelector("header.nav");if(H){if(H.parentElement!==document.body){document.body.appendChild(H);}}function S(){var A=[].slice.call(document.querySelectorAll(".nav__links a")),B=[].slice.call(document.querySelectorAll(".mbar button"));for(var i=0;i<3;i++){if(A[i]){if(B[i]){var s=B[i].querySelector("span");if(s){s.textContent=A[i].textContent.trim();}}}}var T=document.querySelector(".msheet");if(T){var R=[].slice.call(T.querySelectorAll("a"));for(var j=0;j<R.length;j++){if(A[j]){var u=R[j].querySelector("span");if(u){u.textContent=A[j].textContent.trim();}}}}if(B[3]){var m=B[3].querySelector("span");if(m){m.textContent=(document.documentElement.dir==="rtl")?"القائمة":"Menu";}}window.dispatchEvent(new Event("hashchange"));}document.addEventListener("click",function(e){var t=e.target;while(t){if(t.id==="langBtn"){setTimeout(S,600);return;}t=t.parentElement;}},true);var K=0,R=0;function U(){R=0;var y=window.pageYOffset||document.documentElement.scrollTop||0;var v=y/260;if(v<0){v=0;}if(v>1){v=1;}if(Math.abs(v-K)>0.001){K=v;document.documentElement.style.setProperty("--navk",v.toFixed(3));}}function Q(){if(!R){R=requestAnimationFrame(U);}}window.addEventListener("scroll",Q,{passive:true});window.addEventListener("resize",Q);U();setTimeout(S,400);})();</script></body>
+<script src="/portfolio-preview-next/nav-lock.js?v=2" defer></script><script src="/portfolio-preview-next/mui.js?v=21" defer></script><script>(function(){var H=document.querySelector("header.nav");if(H){if(H.parentElement!==document.body){document.body.appendChild(H);}}function S(){var A=[].slice.call(document.querySelectorAll(".nav__links a")),B=[].slice.call(document.querySelectorAll(".mbar button"));for(var i=0;i<3;i++){if(A[i]){if(B[i]){var s=B[i].querySelector("span");if(s){s.textContent=A[i].textContent.trim();}}}}var T=document.querySelector(".msheet");if(T){var R=[].slice.call(T.querySelectorAll("a"));for(var j=0;j<R.length;j++){if(A[j]){var u=R[j].querySelector("span");if(u){u.textContent=A[j].textContent.trim();}}}}if(B[3]){var m=B[3].querySelector("span");if(m){m.textContent=(document.documentElement.dir==="rtl")?"القائمة":"Menu";}}window.dispatchEvent(new Event("hashchange"));}document.addEventListener("click",function(e){var t=e.target;while(t){if(t.id==="langBtn"){setTimeout(S,600);return;}t=t.parentElement;}},true);var K=0,R=0;function U(){R=0;var y=window.pageYOffset||document.documentElement.scrollTop||0;var v=y/260;if(v<0){v=0;}if(v>1){v=1;}if(Math.abs(v-K)>0.001){K=v;document.documentElement.style.setProperty("--navk",v.toFixed(3));}}function Q(){if(!R){R=requestAnimationFrame(U);}}window.addEventListener("scroll",Q,{passive:true});window.addEventListener("resize",Q);U();setTimeout(S,400);})();</script><script id="te-dock-js">/* mobile dock: liquid-glass selection capsule (phone layout only) */
+(() => {
+  const mq = window.matchMedia('(max-width:900px)');
+  if (!mq.matches) return;
+  if (window.__teLiquid) return;
+  const KEY = 'te-tab';
+
+  function build(bar) {
+    const btns = Array.prototype.slice.call(bar.querySelectorAll('button'));
+    if (!btns.length) return false;
+    if (bar.querySelector('.te-liquid')) return true;
+
+    const liq = document.createElement('div');
+    liq.className = 'te-liquid';
+    bar.insertBefore(liq, bar.firstChild);
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = null, timer = 0;
+
+    const rel = (btn) => {
+      const b = bar.getBoundingClientRect();
+      const r = btn.getBoundingClientRect();
+      return { left: r.left - b.left - (bar.clientLeft || 0), width: r.width };
+    };
+
+    const set = (x, w, stretch) => {
+      liq.style.width = w + 'px';
+      liq.style.transform = 'translateX(' + x + 'px)';
+      liq.classList.toggle('stretch', !!stretch);
+    };
+
+    function place(btn, animate) {
+      const next = rel(btn);
+      if (!cur || !animate || reduce) {
+        cur = next;
+        set(next.left, next.width, false);
+        return;
+      }
+      const from = cur;
+      cur = next;
+      const left = Math.min(from.left, next.left);
+      const right = Math.max(from.left + from.width, next.left + next.width);
+      const span = right - left;
+      if (span <= Math.max(from.width, next.width) + 1) {
+        set(next.left, next.width, false);
+        return;
+      }
+      set(left, span, true);
+      clearTimeout(timer);
+      timer = setTimeout(() => { set(next.left, next.width, false); }, 120);
+    }
+
+    const active = () => btns.filter((b) => b.classList.contains('on'))[0] || btns[0];
+    const act = active();
+
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        try { sessionStorage.setItem(KEY, b.dataset.i); } catch (e) {}
+        setTimeout(() => place(active(), true), 0);
+      });
+      const obs = new MutationObserver(() => { if (b.classList.contains('on')) place(b, true); });
+      obs.observe(b, { attributes: true, attributeFilter: ['class'] });
+    });
+
+    let prev = null;
+    try { prev = sessionStorage.getItem(KEY); } catch (e) {}
+    try { sessionStorage.setItem(KEY, act.dataset.i); } catch (e) {}
+    const prevBtn = prev !== null ? btns.filter((b) => b.dataset.i === prev)[0] : null;
+    if (prevBtn && prevBtn !== act && !reduce) {
+      cur = rel(prevBtn);
+      set(cur.left, cur.width, false);
+      requestAnimationFrame(() => requestAnimationFrame(() => place(act, true)));
+    } else {
+      place(act, false);
+    }
+
+    window.addEventListener('resize', () => place(active(), false));
+    window.__teLiquid = { place: () => place(active(), false), el: liq };
+    return true;
+  }
+
+  const bar = document.querySelector('nav.mbar');
+  if (!(bar && build(bar))) {
+    let tries = 0;
+    const t = setInterval(() => {
+      const b = document.querySelector('nav.mbar');
+      if ((b && build(b)) || ++tries > 40) clearInterval(t);
+    }, 400);
+  }
+})();
+</script></body>
 </html>
