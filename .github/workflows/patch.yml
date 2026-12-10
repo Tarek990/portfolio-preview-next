@@ -65,6 +65,10 @@ jobs:
           if 'id="te-motion"' not in h:
               h=h.replace('</body>','<script id="te-motion">'+_mj+'</script></body>',1)
           open('index.html','w').write(h)
+          h=open('index.html').read()
+          if 'mui.js?v=57' not in h:
+              h=h.replace('mui.js?v=32','mui.js?v=57',1)
+              open('index.html','w').write(h)
           import urllib.request as _u
           _ib=_u.urlopen('https://raw.githubusercontent.com/Tarek990/portfolio-preview-next/main/assets/icons.b64').read().decode()
           for _ln in _ib.strip().split('\n'):
