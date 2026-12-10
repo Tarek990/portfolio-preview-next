@@ -22,6 +22,22 @@ jobs:
           for pat in ['style\\.css\\?v=','mui\\.css\\?v=','mui\\.js\\?v=']:
               t=re.sub('('+pat+')([0-9]+)', lambda m: m.group(1)+str(int(m.group(2))+11), t)
           open('index.html','w').write(t)
+          pairs=[('benaa.com.sa','benaa.jpg'),('panda-f.geexar.dev','panda-f.png'),('drwaelmansour.com','drwaelmansour.jpg'),('e-commerce-store-gray-one','store.jpg'),('dashboard-rho-five-14','dashboard.png'),('e-commerce-ts-six','tssix.jpg')]
+          h=open('index.html').read()
+          n=0
+          for host,fn in pairs:
+              i=h.find(host)
+              if i<0: continue
+              j=h.find('<img',i)
+              if j<0: continue
+              k=h.find('>',j)
+              seg=h[j:k]
+              if 'data:image' not in seg: continue
+              seg=re.sub('src="data:image/[a-z]+;base64,[^"]*"','src="/portfolio-preview-next/projects/'+fn+'"',seg)
+              h=h[:j]+seg+h[k:]
+              n+=1
+          open('index.html','w').write(h)
+          print('imgs rewritten',n)
           js=open('mui.js').read()
           if 'var maxW=' not in js:
               old="    D=Math.max(0,(cards.length-1)*(W+G));"
@@ -37,8 +53,8 @@ jobs:
               js=js.replace(o3, o3+"\n  document.documentElement.style.setProperty('overflow-x','clip','important');\n  document.body.style.setProperty('overflow-x','clip','important');",1)
           open('mui.js','w').write(js)
           css=open('mui.css').read()
-          if 'strip overrides v2' not in css:
-              open('mui.css','a').write(base64.b64decode('Ci8qIC0tLS0gc3RyaXAgb3ZlcnJpZGVzIHYyIC0tLS0gKi8KI3dvcmsgYXJ0aWNsZS5wcm9qZWN0IC5wcm9qZWN0X19pbmRleHtkaXNwbGF5Om5vbmUhaW1wb3J0YW50fQojd29yayBhcnRpY2xlLnByb2plY3QgLnByb2plY3RfX21lZGlhIGltZ3tvYmplY3QtZml0OmNvdmVyIWltcG9ydGFudDtvYmplY3QtcG9zaXRpb246NTAlIDAhaW1wb3J0YW50fQpAbWVkaWEgKG1pbi13aWR0aDo3NjFweCl7ICN3b3JrIC53b3JrX19ncmlkd3JhcHttYXJnaW4tbGVmdDpjYWxjKC01MHZ3IC0gNDFweCkhaW1wb3J0YW50fSB9CkBtZWRpYSAobWF4LXdpZHRoOjc2MHB4KXsKICAubmF2X190b29sLWdseXBoe2ZvbnQtc2l6ZTowIWltcG9ydGFudDtsaW5lLWhlaWdodDowIWltcG9ydGFudH0KICAubmF2X190b29sLS1sYW5nIC5uYXZfX3Rvb2wtZ2x5cGg6OmFmdGVye2NvbnRlbnQ6IkFSIjtmb250LXNpemU6MTFweDtmb250LXdlaWdodDo2MDA7bGV0dGVyLXNwYWNpbmc6LjA2ZW07bGluZS1oZWlnaHQ6MX0KICAubmF2X190b29sOm5vdCgubmF2X190b29sLS1sYW5nKSAubmF2X190b29sLWdseXBoOjphZnRlcntjb250ZW50OiJcMjVEMCI7Zm9udC1zaXplOjE1cHg7bGluZS1oZWlnaHQ6MX0KfQo=').decode())
+          if 'strip overrides v3' not in css:
+              open('mui.css','a').write(base64.b64decode('Ci8qIC0tLS0gc3RyaXAgb3ZlcnJpZGVzIHYzIC0tLS0gKi8KI3dvcmsgYXJ0aWNsZS5wcm9qZWN0IC5wcm9qZWN0X19pbmRleHtkaXNwbGF5Om5vbmUhaW1wb3J0YW50fQojd29yayBhcnRpY2xlLnByb2plY3QgLnByb2plY3RfX21lZGlhIGltZ3tvYmplY3QtZml0OmNvdmVyIWltcG9ydGFudDtvYmplY3QtcG9zaXRpb246NTAlIDAhaW1wb3J0YW50fQpAbWVkaWEgKG1pbi13aWR0aDo3NjFweCl7ICN3b3JrIC53b3JrX19ncmlkd3JhcHttYXJnaW4tbGVmdDpjYWxjKC01MHZ3IC0gNDFweCkhaW1wb3J0YW50fSB9CkBtZWRpYSAobWF4LXdpZHRoOjc2MHB4KXsKICAubmF2X190b29sLWdseXBoe2ZvbnQtc2l6ZTowIWltcG9ydGFudDtsaW5lLWhlaWdodDowIWltcG9ydGFudH0KICAubmF2X190b29sLS1sYW5nIC5uYXZfX3Rvb2wtZ2x5cGg6OmFmdGVye2NvbnRlbnQ6IkFSIjtmb250LXNpemU6MTFweDtmb250LXdlaWdodDo2MDA7bGV0dGVyLXNwYWNpbmc6LjA2ZW07bGluZS1oZWlnaHQ6MX0KICAubmF2X190b29sOm5vdCgubmF2X190b29sLS1sYW5nKSAubmF2X190b29sLWdseXBoOjphZnRlcntjb250ZW50OiJcMjVEMCI7Zm9udC1zaXplOjE1cHg7bGluZS1oZWlnaHQ6MX0KfQovKiBleHBlcmllbmNlOiB3aWRlciBnYXAgYmV0d2VlbiByb2xlcyAqLwojZXhwZXJpZW5jZSAudGltZWxpbmVfX2l0ZW17cGFkZGluZy1ib3R0b206NjRweCFpbXBvcnRhbnR9Cg==').decode())
           print('done', 'var maxW=' in open('mui.js').read())
           PY
           git config user.name "gh-actions"
