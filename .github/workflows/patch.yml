@@ -1,5 +1,5 @@
 name: Patch asset tokens
-# restore-1
+# restore-2
 # rev3
 on:
   workflow_run:
@@ -34,8 +34,8 @@ jobs:
               js=js.replace(old2,new2,1)
           if 'documentElement.clientWidth||window.innerWidth' not in js:
               js=js.replace("    vw=window.innerWidth;","    vw=document.documentElement.clientWidth||window.innerWidth;",1)
-          if 'corr+=dx0' not in js:
-              js=js.replace("    tilt();","    if(performance.now()>animUntil){ var kk=(cur>=0?cur:0); var rr0=cards[kk].getBoundingClientRect(); var dx0=(rr0.left+rr0.width/2)-(vw/2); if(Math.abs(dx0)>0.75){ window.__corr=(window.__corr||0)+dx0; grid.style.setProperty('margin-left',(-window.__corr)+'px','important'); } }\n    tilt();",1)
+                    if 'corr+=dx0' not in js:
+              js=js.replace("    tilt();","    if(performance.now()>animUntil){ var kk=(cur>=0?cur:0); var rr0=cards[kk].getBoundingClientRect(); var dx0=(rr0.left+rr0.width/2)-(vw/2); if(Math.abs(dx0)>0.75&&Math.abs(dx0)<120){ var cm=parseFloat(grid.style.marginLeft||'0')||0; grid.style.setProperty('margin-left',(cm-dx0)+'px','important'); } }\n    tilt();",1)
           if 'var err=cards[0]' not in js:
               a2="    grid.style.setProperty('padding-right',pad+'px','important');"
               add="\n    var t0=grid.style.transform; grid.style.setProperty('transform','none','important');\n    var err=cards[0].getBoundingClientRect().left-(vw-W)/2;\n    grid.style.setProperty('transform',t0||'translate3d(0,0,0)','important');\n    if(Math.abs(err)>0.5){ grid.style.setProperty('margin-left',(-err)+'px','important'); }"
