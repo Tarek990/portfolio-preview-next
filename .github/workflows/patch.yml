@@ -59,6 +59,13 @@ jobs:
           if 'id="te-motion"' not in h:
               h=h.replace('</body>','<script id="te-motion">'+_mj+'</script></body>',1)
           open('index.html','w').write(h)
+          h=open('index.html').read()
+          if 'app.css' not in h:
+              import urllib.request as _u
+              _css=_u.urlopen('https://raw.githubusercontent.com/Tarek990/portfolio-preview-next/cff26f58034c954157ca221b60eb8457c29af5d9/style.css').read()
+              open('app.css','wb').write(_css)
+              h=h.replace('</head>','<link rel="stylesheet" href="/portfolio-preview-next/app.css"/></head>',1)
+          open('index.html','w').write(h)
           print('logo', 'te-preloader' in h, 'nav__logo-img' in h)
           js=open('mui.js').read()
           if 'var maxW=' not in js:
