@@ -3,7 +3,7 @@
   window.__teMotion=1;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var css=[
-    '.te-reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .62s cubic-bezier(.16,.84,.34,1),transform .62s cubic-bezier(.16,.84,.34,1)}',
+    '.te-reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .56s cubic-bezier(.16,.84,.34,1),transform .56s cubic-bezier(.16,.84,.34,1)}',
     '.te-reveal.te-in{opacity:1;transform:none}',
     '#hero .te-glow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s ease;background:radial-gradient(520px circle at var(--gx,50%) var(--gy,50%),rgba(244,184,96,.16),rgba(244,184,96,.05) 42%,rgba(244,184,96,0) 66%)}',
     '#hero .te-glow.on{opacity:1}',
@@ -23,11 +23,11 @@
     els.forEach(function(e){
       if(!e.classList.contains('te-reveal')) return;
       var p=e.parentNode, n=counts.get(p)||0; counts.set(p,n+1);
-      e.style.transitionDelay=(Math.min(n,4)*60)+'ms';
+      e.style.transitionDelay=(Math.min(n,4)*55)+'ms';
     });
     var io=new IntersectionObserver(function(en){
       en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('te-in'); io.unobserve(x.target); } });
-    },{threshold:0.18,rootMargin:'0px 0px -6% 0px'});
+    },{threshold:0,rootMargin:'0px 0px -40px 0px'});
     els.forEach(function(e){ if(e.classList.contains('te-reveal')) io.observe(e); });
   }
 
