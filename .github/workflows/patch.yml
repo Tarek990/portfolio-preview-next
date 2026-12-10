@@ -17,17 +17,12 @@ jobs:
         run: |
           if [ $(wc -l < style.css) -lt 1000 ]; then curl -sL https://raw.githubusercontent.com/Tarek990/portfolio-preview-next/cff26f58034c954157ca221b60eb8457c29af5d9/style.css -o style.css; fi
           python3 - <<'PY'
-          import re
+          import re,base64
           t=open('index.html').read()
-          for a,b in [('style.css?v=84','style.css?v=89'),('mui.css?v=45','mui.css?v=51'),('mui.js?v=20','mui.js?v=26'),('mui.js?v=25','mui.js?v=26'),('mui.js?v=25','mui.js?v=26'),('mui.js?v=25','mui.js?v=26'),('mui.js?v=25','mui.js?v=26'),('mui.css?v=50','mui.css?v=51'),('mui.css?v=50','mui.css?v=51'),('mui.css?v=50','mui.css?v=51'),('mui.css?v=50','mui.css?v=51'),('mui.css?v=47','mui.css?v=48'),('style.css?v=85','style.css?v=89'),('style.css?v=86','style.css?v=89'),('style.css?v=87','style.css?v=89')]:
-              t=t.replace(a,b)
+          for pat in ['style\\.css\\?v=','mui\\.css\\?v=','mui\\.js\\?v=']:
+              t=re.sub('('+pat+')([0-9]+)', lambda m: m.group(1)+str(int(m.group(2))+1), t)
           open('index.html','w').write(t)
           js=open('mui.js').read()
-          if 'shift=wrap.getBoundingClientRect().left' not in js:
-              anchor2="    grid.style.setProperty('padding-right',pad+'px','important');"
-              js=js.replace(anchor2, anchor2+"\n    var shift=wrap.getBoundingClientRect().left;\n    if(shift){ grid.style.setProperty('padding-left',(pad-shift)+'px','important'); grid.style.setProperty('padding-right',(pad+shift)+'px','important'); }",1)
-          if 'documentElement.clientWidth||window.innerWidth' not in js:
-              js=js.replace("    vw=window.innerWidth;","    vw=document.documentElement.clientWidth||window.innerWidth;",1)
           if 'var maxW=' not in js:
               old="    D=Math.max(0,(cards.length-1)*(W+G));"
               new="    if(vw>760){ var maxW=(vw-48-2*G)/3; if(W>maxW){ W=maxW; for(var ci=0;ci<cards.length;ci++){ cards[ci].style.setProperty('width',W+'px','important'); } } }\n    D=Math.max(0,(cards.length-1)*(W+G));"
@@ -35,19 +30,23 @@ jobs:
               old2="    wrap.style.setProperty('height',(D+window.innerHeight)+'px','important');"
               new2=old2+"\n    var Hc=grid.getBoundingClientRect().height;\n    var tail=Math.max(0,(window.innerHeight-Hc)/2-24);\n    wrap.style.setProperty('margin-bottom',(-tail)+'px','important');"
               js=js.replace(old2,new2,1)
+          if 'documentElement.clientWidth||window.innerWidth' not in js:
+              js=js.replace("    vw=window.innerWidth;","    vw=document.documentElement.clientWidth||window.innerWidth;",1)
+          if 'shift=wrap.getBoundingClientRect().left' not in js:
+              a2="    grid.style.setProperty('padding-right',pad+'px','important');"
+              js=js.replace(a2, a2+"\n    var shift=wrap.getBoundingClientRect().left;\n    if(shift){ grid.style.setProperty('padding-left',(pad-shift)+'px','important'); grid.style.setProperty('padding-right',(pad+shift)+'px','important'); }",1)
           if "overflow-x','clip'" not in js:
-              old3="  document.body.style.setProperty('overflow','visible','important');"
-              js=js.replace(old3, old3+"\n  document.documentElement.style.setProperty('overflow-x','clip','important');\n  document.body.style.setProperty('overflow-x','clip','important');",1)
+              o3="  document.body.style.setProperty('overflow','visible','important');"
+              js=js.replace(o3, o3+"\n  document.documentElement.style.setProperty('overflow-x','clip','important');\n  document.body.style.setProperty('overflow-x','clip','important');",1)
           open('mui.js','w').write(js)
           css=open('mui.css').read()
-          if 'v48 overrides' not in css:
-              open('mui.css','a').write(__import__('base64').b64decode('Ci8qIC0tLS0gdjQ4IG92ZXJyaWRlcyAtLS0tICovCiN3b3JrIGFydGljbGUucHJvamVjdCAucHJvamVjdF9faW5kZXh7ZGlzcGxheTpub25lIWltcG9ydGFudH0KI3dvcmsgYXJ0aWNsZS5wcm9qZWN0IC5wcm9qZWN0X19tZWRpYSBpbWd7b2JqZWN0LWZpdDpjb3ZlciFpbXBvcnRhbnQ7b2JqZWN0LXBvc2l0aW9uOjUwJSAwIWltcG9ydGFudH0KQG1lZGlhIChtYXgtd2lkdGg6NzYwcHgpewogIC5uYXZfX3Rvb2wtZ2x5cGh7Zm9udC1zaXplOjAhaW1wb3J0YW50O2xpbmUtaGVpZ2h0OjAhaW1wb3J0YW50fQogIC5uYXZfX3Rvb2wtLWxhbmcgLm5hdl9fdG9vbC1nbHlwaDo6YWZ0ZXJ7Y29udGVudDoiQVIiO2ZvbnQtc2l6ZToxMXB4O2ZvbnQtd2VpZ2h0OjYwMDtsZXR0ZXItc3BhY2luZzouMDZlbTtsaW5lLWhlaWdodDoxfQogIC5uYXZfX3Rvb2w6bm90KC5uYXZfX3Rvb2wtLWxhbmcpIC5uYXZfX3Rvb2wtZ2x5cGg6OmFmdGVye2NvbnRlbnQ6IlwyNUQwIjtmb250LXNpemU6MTVweDtsaW5lLWhlaWdodDoxfQp9Cg==').decode())
-          print('stylecss lines', sum(1 for _ in open('style.css')))
-          print('maxW', 'var maxW=' in open('mui.js').read(), 'clip', "overflow-x','clip'" in open('mui.js').read())
+          if 'strip overrides' not in css:
+              open('mui.css','a').write(base64.b64decode('Ci8qIC0tLS0gc3RyaXAgb3ZlcnJpZGVzIC0tLS0gKi8KI3dvcmsgYXJ0aWNsZS5wcm9qZWN0IC5wcm9qZWN0X19pbmRleHtkaXNwbGF5Om5vbmUhaW1wb3J0YW50fQojd29yayBhcnRpY2xlLnByb2plY3QgLnByb2plY3RfX21lZGlhIGltZ3tvYmplY3QtZml0OmNvdmVyIWltcG9ydGFudDtvYmplY3QtcG9zaXRpb246NTAlIDAhaW1wb3J0YW50fQpAbWVkaWEgKG1heC13aWR0aDo3NjBweCl7CiAgLm5hdl9fdG9vbC1nbHlwaHtmb250LXNpemU6MCFpbXBvcnRhbnQ7bGluZS1oZWlnaHQ6MCFpbXBvcnRhbnR9CiAgLm5hdl9fdG9vbC0tbGFuZyAubmF2X190b29sLWdseXBoOjphZnRlcntjb250ZW50OiJBUiI7Zm9udC1zaXplOjExcHg7Zm9udC13ZWlnaHQ6NjAwO2xldHRlci1zcGFjaW5nOi4wNmVtO2xpbmUtaGVpZ2h0OjF9CiAgLm5hdl9fdG9vbDpub3QoLm5hdl9fdG9vbC0tbGFuZykgLm5hdl9fdG9vbC1nbHlwaDo6YWZ0ZXJ7Y29udGVudDoiXDI1RDAiO2ZvbnQtc2l6ZToxNXB4O2xpbmUtaGVpZ2h0OjF9Cn0K').decode())
+          print('ok', 'var maxW=' in open('mui.js').read(), "left','auto'" in open('mui.js').read(), 'shift' in open('mui.js').read())
           PY
           grep -o 'mui.js?v=[0-9]*' index.html | head -1
           git config user.name "gh-actions"
           git config user.email "gh-actions@users.noreply.github.com"
           git add -A
-          git commit -m "patch assets v48" || true
+          git commit -m "patch assets" || true
           git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:gh-pages
