@@ -84,12 +84,12 @@ jobs:
           if "overflow-x','clip'" not in js:
               o3="  document.body.style.setProperty('overflow','visible','important');"
               js=js.replace(o3, o3+"\n  document.documentElement.style.setProperty('overflow-x','clip','important');\n  document.body.style.setProperty('overflow-x','clip','important');",1)
-          if 'window.__settle' not in js:
+          if 'te-1to1' not in js:
               i=js.find('if(k!==cur){')
               j=js.find('animUntil=performance.now()+560;', i) if i>0 else -1
               if i>0 and j>0:
                   j=js.find('}', j)+1
-                  NEW="    grid.style.setProperty('transition','none','important');\n    grid.style.setProperty('transform','translate3d('+(-(p*n*(W+G))).toFixed(2)+'px,0,0)','important');\n    if(k!==cur){ cur=k; }\n    clearTimeout(window.__settle);\n    window.__settle=setTimeout(function(){\n      var t2=wrap.getBoundingClientRect().top;\n      var p2=D>0?(-t2)/D:0; if(p2<0)p2=0; if(p2>1)p2=1;\n      var k2=Math.round(p2*(cards.length-1));\n      grid.style.setProperty('transition','transform .3s cubic-bezier(.22,.61,.36,1)','important');\n      grid.style.setProperty('transform','translate3d('+(-(k2*(W+G))).toFixed(2)+'px,0,0)','important');\n      animUntil=performance.now()+340;\n    },150);"
+                  NEW="/* te-1to1: the strip tracks the scroll 1:1 and never pulls itself onto a card */\n    grid.style.setProperty('transition','none','important');\n    grid.style.setProperty('transform','translate3d('+(-(p*n*(W+G))).toFixed(2)+'px,0,0)','important');\n    if(k!==cur){ cur=k; }"
                   js=js[:i]+NEW+js[j:]
           open('mui.js','w').write(js)
           css=open('mui.css').read()
