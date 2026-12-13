@@ -169,6 +169,8 @@
   grid.dataset.drive='1';
   document.documentElement.style.setProperty('overflow','visible','important');
   document.body.style.setProperty('overflow','visible','important');
+  document.documentElement.style.setProperty('overflow-x','clip','important');
+  document.body.style.setProperty('overflow-x','clip','important');
   ['.pstage','.pin-stage','.planets-stage','.pstage__railwrap'].forEach(function(sel){
     [].slice.call(sec.querySelectorAll(sel)).forEach(function(e){ e.style.setProperty('display','none','important'); });
   });
@@ -186,7 +188,7 @@
   var cards=[].slice.call(grid.querySelectorAll('article.project'));
   var D=0,W=0,G=0,vw=0,ticking=false;
   function measure(){
-    vw=window.innerWidth;
+    vw=document.documentElement.clientWidth||window.innerWidth;
     var cs=getComputedStyle(grid);
     G=parseFloat(cs.columnGap||cs.gap||'0')||0;
     W=cards.length?cards[0].getBoundingClientRect().width:0;
@@ -223,12 +225,10 @@
     var p=D>0?(-top)/D:0; if(p<0)p=0; if(p>1)p=1;
     var n=cards.length-1;
     var k=Math.round(p*n);
-    if(k!==cur){
-      cur=k;
-      grid.style.setProperty('transition','transform .5s cubic-bezier(.22,.61,.36,1)','important');
-      grid.style.setProperty('transform','translate3d('+(-(k*(W+G))).toFixed(2)+'px,0,0)','important');
-      animUntil=performance.now()+560;
-    }
+    /* te-1to1: the strip tracks the scroll 1:1 and never pulls itself onto a card */
+    grid.style.setProperty('transition','none','important');
+    grid.style.setProperty('transform','translate3d('+(-(p*n*(W+G))).toFixed(2)+'px,0,0)','important');
+    if(k!==cur){ cur=k; }
     tilt();
     if(performance.now()<animUntil){ requestAnimationFrame(function(){ tilt(); }); }
     ticking=false;
